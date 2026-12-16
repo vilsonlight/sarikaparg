@@ -409,34 +409,6 @@
           />
         </div>
       </div>
-
-      <div class="hello-row">
-        <div class="hello-text">
-          <h2>UUS! Personaalne sarikapärg</h2>
-
-          <p>
-            Muuda oma sarikapidu veelgi erilisemaks. Soovi korral lisame
-            sarikapärjale dekoratiivse lindi ettevõtte või ehitusobjekti nimega.
-          </p>
-
-          <p>
-            Personaalne detail, mis muudab sarikapärja omanäoliseks ning jätab
-            kauni mälestuse olulisest ehitusetapist.
-          </p>
-
-          <p>
-            <strong>Personaalse nimelindi hind: 10 €</strong>
-          </p>
-        </div>
-
-        <div class="hello-image">
-          <img
-            src="/images/sarikaparg-nimelindiga.webp"
-            alt="Personaalne sarikapärg ehitusobjekti nimega dekoratiivsel lindil"
-            loading="lazy"
-          />
-        </div>
-      </div>
     </section>
 
     <section class="order-form" id="orderForm">
@@ -470,32 +442,6 @@
             <input type="radio" name="toode" value="Suur – Ø100 cm – 100 €" />
             Suur – Ø100 cm – 100 €
           </label>
-        </div>
-
-        <label>Personaalne nimelint</label>
-
-        <div class="payment-options">
-          <label>
-            <input
-              type="checkbox"
-              id="soovinLinti"
-              name="soovin_linti"
-              value="Jah – 10 €"
-            />
-            Soovin personaalset nimelinti (+10 €)
-          </label>
-        </div>
-
-        <div id="lindiValik" hidden>
-          <label for="nimelint"> Ettevõtte või ehitusobjekti nimi </label>
-
-          <input
-            type="text"
-            id="nimelint"
-            name="nimelint"
-            placeholder="Näiteks: ESPAK TARTU"
-            disabled
-          />
         </div>
 
         <label for="delivery">5. Kättesaamise viis</label>
@@ -568,8 +514,6 @@
           <h3>Tellimuse kokkuvõte</h3>
 
           <p id="parjaHind"></p>
-
-          <p id="lindiHindTekst" style="display: none"></p>
 
           <p>Kättesaamine: tasuta</p>
 
@@ -824,58 +768,29 @@
         }
       });
     </script>
-    <script>
-      const soovinLinti = document.getElementById("soovinLinti");
-      const lindiValik = document.getElementById("lindiValik");
-      const nimelint = document.getElementById("nimelint");
 
+    <script>
       const parjaHind = document.getElementById("parjaHind");
-      const lindiHindTekst = document.getElementById("lindiHindTekst");
       const hindKokku = document.getElementById("hindKokku");
       const hinnaKokkuvote = document.getElementById("hinnaKokkuvote");
 
       function uuendaTellimust() {
-        lindiValik.hidden = !soovinLinti.checked;
-        nimelint.required = soovinLinti.checked;
-        nimelint.disabled = !soovinLinti.checked;
-
-        if (!soovinLinti.checked) {
-          nimelint.value = "";
-        }
-
         const valitudToode = document.querySelector(
           'input[name="toode"]:checked',
         ).value;
 
         const hind = Number(valitudToode.match(/(\d+)\s*€$/)[1]);
 
-        const lindiHind = soovinLinti.checked ? 10 : 0;
-
-        const loppsumma = hind + lindiHind;
-
         parjaHind.textContent = valitudToode;
 
-        if (soovinLinti.checked) {
-          lindiHindTekst.style.display = "block";
-          lindiHindTekst.textContent = "Personaalne nimelint: 10 €";
-        } else {
-          lindiHindTekst.style.display = "none";
-          lindiHindTekst.textContent = "";
-        }
+        hindKokku.textContent = `Tellimuse summa kokku: ${hind} €`;
 
-        hindKokku.textContent = `Tellimuse summa kokku: ${loppsumma} €`;
-
-        hinnaKokkuvote.value =
-          `${valitudToode}; ` +
-          (soovinLinti.checked ? "Nimelint: 10 €; " : "") +
-          `Kättesaamine: tasuta; Kokku: ${loppsumma} €`;
+        hinnaKokkuvote.value = `${valitudToode}; Kättesaamine: tasuta; Kokku: ${hind} €`;
       }
 
       document.querySelectorAll('input[name="toode"]').forEach((toode) => {
         toode.addEventListener("change", uuendaTellimust);
       });
-
-      soovinLinti.addEventListener("change", uuendaTellimust);
 
       orderForm.addEventListener("reset", () => {
         setTimeout(uuendaTellimust, 0);
